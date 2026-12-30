@@ -4,15 +4,6 @@
 {% block body_class %}love-note-page{% endblock %}
 {% block content %}
 <section class="love-note-shell" aria-labelledby="love-note-title">
-  <div class="note-topline">
-    {% if previous_month %}
-    <a class="back-link" href="{{ url_for('gallery', month=previous_month) }}">← Back to {{ previous_label }}</a>
-    {% else %}
-    <a class="back-link" href="{{ url_for('memories') }}">← Back to our memories</a>
-    {% endif %}
-    <a class="back-link" href="{{ url_for('home') }}">Home ⌂</a>
-  </div>
-
   <article class="love-letter-card">
     <span class="letter-seal" aria-hidden="true">♥</span>
     <p class="letter-eyebrow">a little something from my heart 💌</p>
