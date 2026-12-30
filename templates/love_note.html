@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+{% block title %}{{ personal_letter.heading }} ♥{% endblock %}
+{% block body_class %}love-note-page{% endblock %}
+{% block content %}
+<section class="love-note-shell" aria-labelledby="love-note-title">
+  <div class="note-topline">
+    {% if previous_month %}
+    <a class="back-link" href="{{ url_for('gallery', month=previous_month) }}">← Back to {{ previous_label }}</a>
+    {% else %}
+    <a class="back-link" href="{{ url_for('memories') }}">← Back to our memories</a>
+    {% endif %}
+    <a class="back-link" href="{{ url_for('home') }}">Home ⌂</a>
+  </div>
+
+  <article class="love-letter-card">
+    <span class="letter-seal" aria-hidden="true">♥</span>
+    <p class="letter-eyebrow">a little something from my heart 💌</p>
+    <h1 id="love-note-title">Bhai, kya hi crazy saal tha! 🥹❤️</h1>
+    <span class="letter-flourish" aria-hidden="true">✦ &nbsp; ♡ &nbsp; ✦</span>
+
+    <div class="love-letter-message">
+
+      <p>I have seen this world for around 23 years, and honestly, this year has been nothing less than a roller coaster for me. 🎢</p>
+
+      <p>From the very first day I saw you, I felt something that I couldn't really express to you. Something so different, something almost otherworldly. ✨ And I'm genuinely happy that I got the opportunity to meet you.</p>
+
+      <p>Maanta hoon, aur har baar bolta bhi hoon ki bahut crazy ho raha hai humare saath! 😂❤️ Bahut saari cheezein hain jo mujhe tere saath share karni hain, like my love, jealousy, envy, sadness... sab kuch.</p>
+
+      <p>Bahut kuch feel karta hoon tere liye. Tereko dekhke pyaar aata hai, tereko leke jealous feel karta hoon, tu nahi hoti toh sad feel karta hoon, aur tereko leke envy bhi hai. Kabhi kabhi khud ko bhi samajh nahi aata ki itna sab kaise feel kar leta hoon. 🥹</p>
+
+      <p>I can't express more of myself to you right now. Kabhi mauka mila toh ache se bataunga, har ek story, har ek feeling aur apne andar ki saari baatein. ❤️</p>
+
+      <p>But one thing I know for sure is that I'm loving being in all this mess, simply because <b>you are with me.</b> The way you support me, understand me and stay beside me means a lot more than I can put into words. 🫶</p>
+
+      <p>So please, thoda sa jhel lena mujhe! 😂❤️ I know ki main itna crazy boyfriend nahi hoon jo tere liye chand-taare tod laaunga 🌙⭐ ya tujhe hamesha princess bana ke rakh paunga. But ek baat promise kar sakta hoon: <b>Jab bhi tujhe meri zaroorat hogi, main tere liye zaroor rahunga.</b> No matter what. 🤞❤️</p>
+
+      <p>Thoda sa kabhi kabhi tereko samajh nahi paata, aur kuch faltu ya galat bol deta hoon. Uske liye genuinely sorry, mam! 🥺 Still learning, still figuring things out, but always trying to be better.</p>
+
+      <p><i>Thoda GPT aaj bhi use hua but maine likha sab khud hai and grammar ignore karna :) 😂 and thoda meri writing style bhi. </i></p>
+
+      <p>And finally, wishing you a very Happy New Year! 🎉❤️ I don't know what this new year has planned for us, but I'm really happy that I get to enter it with you.</p>
+
+      <p>Here's to more crazy moments, silly fights, endless conversations, random laughter and a lot more memories together. 🥂💗</p>
+    </div>
+
+    <p class="love-letter-signoff">
+      Yours, always trying to be a better boyfriend ♥
+    </p>
+
+    <div class="letter-bottom-hearts" aria-hidden="true">♡ &nbsp; ♥ &nbsp; ♡</div>
+  </article>
+
+  <p class="love-note-footnote">My favourite story will always be the one with you in it. ♥</p>
+</section>
+{% endblock %}

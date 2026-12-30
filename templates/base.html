@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6f2">
+  <meta name="description" content="A little journal of our favourite moments, made with love.">
+  <title>{% block title %}Our Little World{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="floating-hearts" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="{{ url_for('home') }}" aria-label="Our Little World home"><span class="wordmark-heart">♥</span> us, always</a>
+    <nav class="header-actions" aria-label="Main navigation">
+      {% if request.endpoint != 'home' %}<a class="text-link" href="{{ url_for('home') }}">Home</a>{% endif %}
+      {% if music_available %}
+      <button class="music-toggle" type="button" aria-pressed="false" aria-label="Play background music"><span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Play our song</span></button>
+      <audio id="background-music" src="{{ music_url }}" data-journal-src="{{ music_url }}" data-favourite-src="{{ favourite_music_url or '' }}" loop preload="none"></audio>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="page-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer"><span>Made with love</span><span class="footer-heart" aria-hidden="true">♥</span><span>just for you</span></footer>
+  <div class="page-wipe" aria-hidden="true"><span>♥</span></div>
+</body>
+</html>

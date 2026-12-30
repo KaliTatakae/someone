@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Our Little World ♥{% endblock %}
+{% block body_class %}memories-page{% endblock %}
+{% block content %}
+<section class="journal-shell" aria-labelledby="journal-title">
+  <div class="section-heading">
+    <span class="eyebrow"><span class="tiny-sparkle">✦</span> our story, one sweet moment at a time <span class="tiny-sparkle">✦</span></span>
+    <h1 id="journal-title">Our Little <em>World</em> <span class="title-heart">❤️</span></h1>
+    <p>A collection of moments that mean everything to me.</p>
+  </div>
+
+  <section class="year-wrap-card" aria-labelledby="year-wrap-title">
+    <div class="year-wrap-copy">
+      <span class="year-wrap-kicker">a little look back</span>
+      <h2 id="year-wrap-title">Do you wanna know our this year wrap?</h2>
+      <p>Every month, every smile, every little memory—one lovely story.</p>
+    </div>
+    <details class="year-wrap-details">
+      <summary>Yes, show me our year <span aria-hidden="true">♥</span></summary>
+      <div class="year-wrap-answer">
+        <p>Our year was beautiful because it was made of all these moments with you.</p>
+        <a href="#month-grid">Start with our memories <span aria-hidden="true">↓</span></a>
+      </div>
+    </details>
+  </section>
+
+  {% if months %}
+  <div class="month-grid" id="month-grid">
+    {% for item in months %}
+    <article class="month-card{% if item.name == 'Favourite' %} favourite-month-card{% endif %}" style="--card-order: {{ loop.index0 }}">
+      <a class="month-card-link" href="{{ url_for('gallery', month=item.name) }}" aria-label="Relive {{ item.label }} memories">
+        <div class="month-photo-wrap">
+          {% if item.thumbnail_kind == 'video' %}
+          <video class="month-photo month-video" src="{{ item.thumbnail }}" muted playsinline preload="metadata" aria-label="Video memory in {{ item.label }}"></video>
+          <span class="video-play-mark" aria-hidden="true">▶</span>
+          {% else %}
+          <img class="month-photo" src="{{ item.thumbnail }}" alt="A little memory from {{ item.label }}" loading="lazy">
+          {% endif %}
+          <span class="photo-count">{{ item.count }} {% if item.count == '1' %}memory{% else %}memories{% endif %}</span>
+          <span class="photo-heart" aria-hidden="true">♥</span>
+        </div>
+        <div class="month-card-copy">
+          <span class="month-kicker">{% if item.name == 'Favourite' %}our most treasured bits{% else %}a chapter of us{% endif %}</span>
+          <h2>{{ item.label }}</h2>
+          <span class="card-cta">{% if item.name == 'Favourite' %}Open our keepsakes{% else %}Relive these moments{% endif %} <span aria-hidden="true">♥</span></span>
+        </div>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-illustration" aria-hidden="true"><span>♡</span><i>✦</i></div>
+    <h2>Our pages are waiting for memories</h2>
+    <p>Add your favourite photos to the month folders in <strong>static/images</strong>, and they will appear here like magic.</p>
+    <a class="button button-primary" href="{{ url_for('home') }}">Back to the beginning <span>♥</span></a>
+  </div>
+  {% endif %}
+  <p class="journal-signoff">And every chapter is my favourite, because it's ours. <span>♥</span></p>
+</section>
+{% endblock %}

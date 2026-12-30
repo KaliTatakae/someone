@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ month }} memories ♥{% endblock %}
+{% block body_class %}gallery-page{% endblock %}
+{% block content %}
+<section class="gallery-shell" aria-labelledby="gallery-title">
+  <div class="gallery-topline">
+    <a class="back-link" href="{{ url_for('memories') }}"><span aria-hidden="true">←</span> All our months</a>
+    <span class="gallery-top-note">little moments, kept close <span>♥</span></span>
+  </div>
+  <section class="journal-message month-personal-note" aria-label="A personal message">
+    <span class="message-heart" aria-hidden="true">♥</span>
+    <p class="journal-message-heading">A little note for {{ display_month }}</p>
+    <p class="journal-message-copy">{{ month_note or personal_letter.message }}</p>
+    {% if not month_note %}<p class="journal-message-signoff">{{ personal_letter.signoff }} <span aria-hidden="true">♥</span></p>{% endif %}
+  </section>
+  <div class="gallery-heading">
+    <span class="eyebrow"><span class="tiny-sparkle">✦</span> {% if month == 'Favourite' %}the ones closest to my heart{% else %}a chapter of us{% endif %} <span class="tiny-sparkle">✦</span></span>
+    <h1 id="gallery-title">{{ display_month }} <em>{% if month == 'Favourite' %}keepsakes{% else %}memories{% endif %}</em> <span class="title-heart">♥</span></h1>
+    <p>Every picture holds a little piece of my heart.</p>
+  </div>
+
+  {% if images %}
+  <div class="memory-grid{% if month == 'May' %} horizontal-memory-grid{% endif %}" id="memory-grid">
+    {% for image in images %}
+    {% if image.kind == 'video' %}
+    <article class="memory-card video-memory-card" aria-label="Video memory {{ loop.index }} from {{ display_month }}">
+      <span class="memory-photo-frame video-frame"><video src="{{ image.url }}" controls playsinline preload="metadata" aria-label="Play a memory from {{ display_month }}"></video><span class="video-corner-label">a little movie of us</span></span>
+      <span class="memory-date-mark" aria-hidden="true">♥</span>
+    </article>
+    {% else %}
+    <button class="memory-card" type="button" data-index="{{ loop.index0 }}" data-image="{{ image.url }}" data-note="{{ image.note }}" aria-label="Open memory {{ loop.index }} from {{ month }}">
+      <span class="memory-photo-frame"><img src="{{ image.url }}" alt="A memory from {{ month }}" {% if loop.index > 4 %}loading="lazy"{% endif %}><span class="memory-open-hint" aria-hidden="true">↗</span></span>
+      <span class="memory-date-mark" aria-hidden="true">♥</span>
+    </button>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state empty-gallery">
+    <div class="empty-illustration" aria-hidden="true"><span>♡</span><i>✦</i></div>
+    <h2>This chapter is still waiting</h2>
+    <p>There aren't any photos or videos in {{ display_month }} just yet. Add a memory to its folder and come back for a little trip down memory lane.</p>
+    <a class="button button-primary" href="{{ url_for('memories') }}">Choose another month <span>♥</span></a>
+  </div>
+  {% endif %}
+
+  {% if month == 'Favourite' %}
+  <section class="personal-letter letter-invitation" aria-labelledby="personal-letter-title">
+    <div class="letter-ornament" aria-hidden="true"><span>♥</span><i>✦</i></div>
+    <p class="letter-eyebrow">one last little surprise</p>
+    <h2 id="personal-letter-title">There’s a note waiting for you</h2>
+    <p class="letter-message">A few words I wanted to save just for you, after all our favourite moments.</p>
+    <a class="button button-primary letter-open-button" href="{{ url_for('love_note') }}">Open your love note <span aria-hidden="true">♥</span></a>
+  </section>
+  {% endif %}
+
+  <nav class="month-pagination" aria-label="Browse other months">
+    {% if previous_month %}<a class="month-nav-link previous" href="{{ url_for('gallery', month=previous_month) }}"><span aria-hidden="true">←</span><span><small>previous chapter</small>{{ previous_label }}</span></a>{% else %}<span></span>{% endif %}
+    <a class="all-months-link" href="{{ url_for('memories') }}">All months <span>♥</span></a>
+    {% if next_url %}<a class="month-nav-link next" href="{{ next_url }}"><span><small>{% if next_month %}next chapter{% else %}one last thing{% endif %}</small>{{ next_label }}</span><span aria-hidden="true">{% if next_month %}→{% else %}♥{% endif %}</span></a>{% else %}<span></span>{% endif %}
+  </nav>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Memory photo viewer" aria-hidden="true">
+  <button class="lightbox-close" type="button" aria-label="Close photo viewer">×</button>
+  <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous photo">←</button>
+  <div class="lightbox-content">
+    <div class="lightbox-photo-wrap"><img class="lightbox-image" src="" alt=""><span class="lightbox-heart" aria-hidden="true">♥</span></div>
+    <p class="lightbox-note"></p>
+    <p class="lightbox-counter" aria-live="polite"></p>
+  </div>
+  <button class="lightbox-arrow lightbox-next" type="button" aria-label="Next photo">→</button>
+</div>
+{% endblock %}

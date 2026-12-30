@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}A little something for you ♥{% endblock %}
+{% block body_class %}welcome-page{% endblock %}
+{% block content %}
+<section class="welcome-wrap" aria-labelledby="welcome-title">
+  <div class="welcome-card">
+    <span class="eyebrow"><span class="tiny-sparkle">✦</span> a little note for my favourite person <span class="tiny-sparkle">✦</span></span>
+    <div class="welcome-illustration" aria-hidden="true">
+      <span class="illustration-heart heart-one">♥</span><span class="illustration-heart heart-two">♥</span>
+      <span class="envelope"><span class="envelope-flap"></span><span class="envelope-seal">♥</span></span>
+      <span class="illustration-sparkle sparkle-one">✦</span><span class="illustration-sparkle sparkle-two">✧</span>
+    </div>
+    <h1 id="welcome-title">Hey, <em>Beautiful!</em> <span class="title-heart">❤️</span></h1>
+    <p class="welcome-subtitle">I have something special for you...</p>
+    <p class="welcome-question">Do you want to see something?</p>
+    <div class="welcome-actions">
+      <a class="button button-primary" href="{{ url_for('memories') }}" data-transition data-start-music>Yes, of course! <span>❤️</span></a>
+      <button class="button button-quiet" type="button" data-later>Maybe later <span>🙈</span></button>
+    </div>
+    <p class="later-message" aria-live="polite">Aww, I’ll save the surprise for you… but I have a feeling that Yes button is calling your name 😉❤️</p>
+    <div class="welcome-bottom-note"><span>made just for you</span><span class="note-divider">·</span><span>with all my heart</span></div>
+  </div>
+  <span class="floating-doodle doodle-left" aria-hidden="true">♡</span>
+  <span class="floating-doodle doodle-right" aria-hidden="true">✿</span>
+</section>
+{% endblock %}

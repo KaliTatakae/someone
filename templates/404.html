@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}A little detour ♥{% endblock %}
+{% block content %}
+<section class="empty-state not-found-state">
+  <div class="empty-illustration" aria-hidden="true"><span>♡</span><i>✦</i></div>
+  <h1>Oops, a little detour</h1>
+  <p>That page isn't part of our story just yet.</p>
+  <a class="button button-primary" href="{{ url_for('home') }}">Take me home <span>♥</span></a>
+</section>
+{% endblock %}
